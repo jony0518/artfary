@@ -1,0 +1,175 @@
+{
+  "_comment": "Amounts are minor units of the region currency. Rates are percent strings.",
+  "regions": {
+    "US-CA": {
+      "name": "United States - California",
+      "currency": "USD",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "EXCLUSIVE",
+        "rates": {"STANDARD": "7.25"},
+        "rounding": "HALF_UP",
+        "level": "INVOICE",
+        "shipping_tax": "NONE"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 9500, "TUBE": 1200, "FLAT": 1800},
+        "additional_item": {"CRATE": 9500, "TUBE": 400, "FLAT": 900},
+        "free_threshold": 15000
+      }
+    },
+    "US-NY": {
+      "name": "United States - New York",
+      "currency": "USD",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "EXCLUSIVE",
+        "rates": {"STANDARD": "8.875"},
+        "rounding": "HALF_UP",
+        "level": "INVOICE",
+        "shipping_tax": "PROPORTIONAL"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 9500, "TUBE": 1200, "FLAT": 1800},
+        "additional_item": {"CRATE": 9500, "TUBE": 400, "FLAT": 900},
+        "free_threshold": 15000
+      }
+    },
+    "US-TX": {
+      "name": "United States - Texas",
+      "currency": "USD",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "EXCLUSIVE",
+        "rates": {"STANDARD": "8.25"},
+        "rounding": "HALF_UP",
+        "level": "LINE",
+        "shipping_tax": "PROPORTIONAL"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 9500, "TUBE": 1200, "FLAT": 1800},
+        "additional_item": {"CRATE": 9500, "TUBE": 400, "FLAT": 900},
+        "free_threshold": 15000
+      }
+    },
+    "US-OR": {
+      "name": "United States - Oregon",
+      "currency": "USD",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "EXCLUSIVE",
+        "rates": {"STANDARD": "0"},
+        "rounding": "HALF_UP",
+        "level": "INVOICE",
+        "shipping_tax": "NONE"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 9500, "TUBE": 1200, "FLAT": 1800},
+        "additional_item": {"CRATE": 9500, "TUBE": 400, "FLAT": 900},
+        "free_threshold": 15000
+      }
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "currency": "GBP",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "INCLUSIVE",
+        "rates": {"STANDARD": "20"},
+        "rounding": "HALF_UP",
+        "level": "LINE",
+        "shipping_tax": "PROPORTIONAL"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 7500, "TUBE": 900, "FLAT": 1500},
+        "additional_item": {"CRATE": 7500, "TUBE": 300, "FLAT": 700},
+        "free_threshold": 12000
+      }
+    },
+    "DE": {
+      "name": "Germany",
+      "currency": "EUR",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "INCLUSIVE",
+        "rates": {"STANDARD": "19", "ART_ORIGINAL": "7"},
+        "rounding": "HALF_UP",
+        "level": "INVOICE",
+        "shipping_tax": "PROPORTIONAL"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 8500, "TUBE": 990, "FLAT": 1690},
+        "additional_item": {"CRATE": 8500, "TUBE": 350, "FLAT": 800},
+        "free_threshold": 12500
+      }
+    },
+    "FR": {
+      "name": "France",
+      "currency": "EUR",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "INCLUSIVE",
+        "rates": {"STANDARD": "20", "ART_ORIGINAL": "5.5"},
+        "rounding": "HALF_UP",
+        "level": "INVOICE",
+        "shipping_tax": "PROPORTIONAL"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 8500, "TUBE": 990, "FLAT": 1690},
+        "additional_item": {"CRATE": 8500, "TUBE": 350, "FLAT": 800},
+        "free_threshold": 12500
+      }
+    },
+    "NL": {
+      "name": "Netherlands",
+      "currency": "EUR",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "INCLUSIVE",
+        "rates": {"STANDARD": "21", "ART_ORIGINAL": "9"},
+        "rounding": "HALF_UP",
+        "level": "LINE",
+        "shipping_tax": "PROPORTIONAL"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 8500, "TUBE": 990, "FLAT": 1690},
+        "additional_item": {"CRATE": 8500, "TUBE": 350, "FLAT": 800},
+        "free_threshold": 12500
+      }
+    },
+    "JP": {
+      "name": "Japan",
+      "currency": "JPY",
+      "cash_increment": 1,
+      "tax": {
+        "basis": "INCLUSIVE",
+        "rates": {"STANDARD": "10"},
+        "rounding": "DOWN",
+        "level": "INVOICE",
+        "shipping_tax": "STANDARD"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 15000, "TUBE": 1500, "FLAT": 2500},
+        "additional_item": {"CRATE": 15000, "TUBE": 500, "FLAT": 1200},
+        "free_threshold": 20000
+      }
+    },
+    "CH": {
+      "name": "Switzerland",
+      "currency": "CHF",
+      "cash_increment": 5,
+      "tax": {
+        "basis": "INCLUSIVE",
+        "rates": {"STANDARD": "8.1"},
+        "rounding": "HALF_UP",
+        "level": "INVOICE",
+        "shipping_tax": "STANDARD"
+      },
+      "shipping": {
+        "first_item": {"CRATE": 9000, "TUBE": 1100, "FLAT": 1900},
+        "additional_item": {"CRATE": 9000, "TUBE": 400, "FLAT": 900},
+        "free_threshold": 15000
+      }
+    }
+  }
+}
