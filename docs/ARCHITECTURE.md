@@ -72,6 +72,15 @@ Each region in `src/artfary/data/regions.json` defines:
 reduced and exempt goods together) differ from single-category carts. Tests in
 `tests/unit/test_tax.py` pin down the expected cent-level results for each region.
 
+## API conventions
+
+* Admin endpoints require `X-Api-Key`. Errors share one shape:
+  `{"error": {"code": "...", "message": "..."}}`.
+* Listings carry a `version`. `GET` returns it as `ETag`; `PATCH` requires
+  `If-Match: "<version>"` and answers `412` if another write got there first and
+  `428` if the header is missing.
+* List endpoints use keyset pagination on `(created_at, id)` with an opaque cursor.
+
 ## Order lifecycle
 
 ```
@@ -89,7 +98,7 @@ into a sale (and allocates an edition number for `EDITION` items); expiry releas
 |---|---|---|
 | 0 | Project scaffold, lint/type/test CI | done |
 | 1 | Domain core: money, pricing, tax, shipping, totals | done |
-| 2 | Persistence: models, migrations, repositories; catalog and artist API; Docker Compose | planned |
+| 2 | Persistence: models, migrations, catalog/artist/coupon/customer API, Docker Compose | done |
 | 3 | Carts and checkout: stock holds, order snapshots, idempotency keys, totals cache | planned |
 | 4 | Payments: PSP client, webhooks, order state machine, edition numbering | planned |
 | 5 | Ledger (double entry) and refunds | planned |

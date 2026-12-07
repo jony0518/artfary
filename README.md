@@ -21,12 +21,24 @@ docker compose up -d db redis
 uv run pytest -m integration
 ```
 
+Run the whole stack (migrations run first, API on http://localhost:58000):
+
+```bash
+docker compose up -d api
+curl localhost:58000/health
+```
+
 ## Layout
 
 | Path | Content |
 |---|---|
 | `src/artfary/money.py` | integer minor-unit money, allocation, cash rounding |
-| `src/artfary/domain/` | pure business rules: pricing, tax, shipping, totals |
+| `src/artfary/domain/` | pure business rules: pricing, tax, shipping, totals, listing rules |
+| `src/artfary/db/` | SQLAlchemy models and session handling |
+| `src/artfary/services/` | use cases on top of the database |
+| `src/artfary/api/` | FastAPI app, routers, schemas, error mapping |
+| `migrations/` | Alembic migrations |
 | `src/artfary/data/regions.json` | per-region currency, tax and shipping configuration |
 | `tests/unit/` | fast tests for the domain rules |
+| `tests/integration/` | API tests against real PostgreSQL and Redis |
 | `docs/` | architecture notes |

@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  lint-and-unit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,3 +17,30 @@ jobs:
       - run: uv run ruff check .
       - run: uv run mypy
       - run: uv run pytest -m "not integration"
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: artfary
+          POSTGRES_PASSWORD: artfary
+          POSTGRES_DB: artfary_test
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U artfary -d artfary_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+      redis:
+        image: redis:7-alpine
+        ports: ["56379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run pytest -m integration

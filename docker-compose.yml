@@ -1,0 +1,58 @@
+name: artfary
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: artfary
+      POSTGRES_PASSWORD: artfary
+      POSTGRES_DB: artfary
+    ports:
+      - "55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artfary -d artfary"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "56379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: ["alembic", "upgrade", "head"]
+    environment: &app_env
+      ARTFARY_DATABASE_URL: postgresql+psycopg://artfary:artfary@db:5432/artfary
+      ARTFARY_REDIS_URL: redis://redis:6379/0
+      ARTFARY_ADMIN_API_KEY: ${ARTFARY_ADMIN_API_KEY:-dev-admin-key}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment: *app_env
+    ports:
+      - "58000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:
